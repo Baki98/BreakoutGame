@@ -72,6 +72,7 @@ START --Leertaste--> PLAYING --keine Leben mehr--> GAME_OVER --R--> PLAYING
 - [ ] Ball mit x- und y-Geschwindigkeit bewegen
 - [ ] Ball links, rechts, oben und am Schläger abprallen lassen
 - [ ] Ball unten verloren: ein Leben abziehen und Ball zurücksetzen
+- [ ] Methode `bounce()` in `Ball`: Ball prallt an einem Stein ab (Lelas ruft sie auf)
 
 **Fertig, wenn** der Ball ohne Steine dauerhaft spielbar ist und jeder verlorene Ball genau ein Leben kostet.
 
@@ -79,17 +80,18 @@ START --Leertaste--> PLAYING --keine Leben mehr--> GAME_OVER --R--> PLAYING
 
 - [ ] Steine in Reihen und Spalten mit einer Schleife erzeugen und in einer `SpriteList` speichern
 - [ ] Treffer erkennen, Stein entfernen und Punkte erhöhen
+- [ ] Bei einem Treffer Erics `ball.bounce()` aufrufen, nur einmal, auch bei zwei Steinen gleichzeitig
 - [ ] Punkte und Leben oben im Fenster anzeigen
 
-**Fertig, wenn** getroffene Steine verschwinden und die Anzeige immer stimmt.
+**Fertig, wenn** getroffene Steine verschwinden, der Ball dabei abprallt und die Anzeige immer stimmt.
 
 ### Person 3 (Baki): Spielstatus, Steuerung und Menüs
 
 - [x] Texte für Start, Game Over und Sieg
 - [x] Start mit Leertaste
 - [x] Prüfung auf Niederlage (`lives <= 0`)
-- [ ] Prüfung auf Sieg aktivieren, sobald es Steine gibt
-- [ ] Neustart vervollständigen: auch Schläger, Ball und Steine neu aufbauen
+- [ ] Prüfung auf Sieg: Sind alle Steine weg, ist das Spiel gewonnen
+- [ ] Neustart: Jedes neue Spiel beginnt mit neuem Schläger, neuem Ball und allen Steinen
 - [ ] Teile von Person 1 und 2 in `main.py` einbauen
 - [ ] Optional: Sounds, Steintypen, weitere Extras
 
@@ -97,20 +99,21 @@ START --Leertaste--> PLAYING --keine Leben mehr--> GAME_OVER --R--> PLAYING
 
 ## Gemeinsame Namen
 
-Diese Namen kommen in `main.py` schon vor, teils in Kommentaren. Bitte genau so verwenden oder Änderungen vorher absprechen.
+Diese Namen sind im Team abgemacht. Bitte genau so verwenden oder Änderungen vorher absprechen.
 
 | Name | Bedeutung | Zuständig |
 |---|---|---|
 | `self.paddle`, `Paddle()` | Schläger | Person 1 |
 | `move_left()`, `move_right()`, `stop()` | Methoden des Schlägers | Person 1 |
 | `self.ball`, `Ball()` | Ball | Person 1 |
+| `bounce()` | Methode des Balls: Richtung umdrehen nach einem Steintreffer | Person 1 schreibt sie, Person 2 ruft sie auf |
 | `self.lives` | verbleibende Leben | Person 1 zieht ab, Person 3 prüft |
 | `self.brick_list`, `create_bricks()` | alle Steine | Person 2 |
 | `self.score` | Punktestand | Person 2 erhöht, Person 3 setzt zurück |
 | `draw_hud(score, lives)` | Anzeige oben | Person 2 |
 | `self.game_state` | aktueller Spielzustand | Person 3 |
 
-**Achtung beim Zeichnen:** In Arcade 3 haben einzelne Sprites kein eigenes `draw()`. Wenn Schläger und Ball Sprites sind, gehören sie zum Zeichnen in eine `SpriteList`. Die auskommentierten Zeilen `self.paddle.draw()` und `self.ball.draw()` in `main.py` müssen dann angepasst werden.
+**Achtung beim Zeichnen:** In Arcade 3 haben einzelne Sprites kein eigenes `draw()`. Zum Zeichnen gehören sie in eine `SpriteList`.
 
 ## Zusammenarbeit mit Git
 
@@ -135,6 +138,7 @@ Der Ordner `.venv` gehört nicht ins Repository. Legt dafür eine Datei `.gitign
 
 - [ ] Der Schläger bleibt an beiden Rändern im Fenster.
 - [ ] Der Ball bleibt nirgends hängen.
+- [ ] Der Ball prallt an den Steinen ab, auch wenn er zwei gleichzeitig trifft.
 - [ ] Nach drei verlorenen Bällen erscheint „GAME OVER“.
 - [ ] Nach dem letzten Stein erscheint „GEWONNEN!“.
 - [ ] R startet nach Niederlage und Sieg ein vollständig neues Spiel.
