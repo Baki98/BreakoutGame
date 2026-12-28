@@ -1,5 +1,7 @@
 import arcade
 from constants import *
+from player import Paddle
+from player import Paddle, Ball
 
 class BreakoutGame(arcade.Window):
     def __init__(self):
@@ -22,8 +24,14 @@ class BreakoutGame(arcade.Window):
         self.game_state = "START"
 
         # --- HIER SPÄTER EINFÜGEN (Übergabe von Person 1 & 2): ---
-        # self.paddle = Paddle()          # Person 2
-        # self.ball = Ball()              # Person 1
+        self.paddle = Paddle()
+        self.paddle_list = arcade.SpriteList()
+        self.paddle_list.append(self.paddle)
+
+        self.ball = Ball()
+        self.ball_list = arcade.SpriteList()
+        self.ball_list.append(self.ball)
+
         # self.brick_list = create_bricks()  # Person 2
 
     def on_draw(self):
@@ -37,8 +45,8 @@ class BreakoutGame(arcade.Window):
 
         elif self.game_state == "PLAYING":
             # HIER SPÄTER EINFÜGEN (Zeichnen der Objekte von Person 1 & 2):
-            # self.paddle.draw()       # Person 2
-            # self.ball.draw()         # Person 1
+            self.paddle_list.draw()
+            self.ball_list.draw()
             # self.brick_list.draw()   # Person 2
 
             # draw_hud(self.score, self.lives)
@@ -66,8 +74,15 @@ class BreakoutGame(arcade.Window):
             return
 
         # --- HIER SPÄTER EINFÜGEN (Logik von Person 1 & 2): ---
-        # Person 1: Ball-Bewegung & Kollisionsprüfungen (z.B. self.ball.move(...))
-        # Person 2: Schläger-Bewegung (z.B. self.paddle.update())
+        self.ball.update(delta_time)
+        self.ball.check_paddle_collision(self.paddle)
+
+        if self.ball.is_out_of_bottom():
+            self.ball = Ball()
+            self.ball_list.clear()
+            self.ball_list.append(self.ball)
+
+        self.paddle.update(delta_time)
 
         if self.lives <= 0:
             self.game_state = "GAME_OVER"
