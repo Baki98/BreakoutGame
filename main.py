@@ -1,7 +1,6 @@
 import arcade
 from constants import *
 
-
 class BreakoutGame(arcade.Window):
     def __init__(self):
         super().__init__(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE)
@@ -11,18 +10,21 @@ class BreakoutGame(arcade.Window):
         self.lives = START_LIVES
         self.game_state = "START"  # Mögliche Zustände: START, PLAYING, GAME_OVER, WIN
 
-        # --- SCHNITTSTELLE: Platzhalter für Objekte von Eric & Lelas ---
-        self.paddle = None      # Kommt von Eric
-        self.ball = None        # Kommt von Eric
-        self.brick_list = None  # Kommt von Lelas
+        # --- SCHNITTSTELLE: Platzhalter für Objekte von Person 1 & 2 ---
+        self.paddle = None      # Kommt von Person 2
+        self.ball = None        # Kommt von Person 1
+        self.brick_list = None  # Kommt von Person 2
 
     def setup(self):
-        """Setzt das Spiel komplett auf Anfang zurück."""
+
         self.score = 0
         self.lives = START_LIVES
         self.game_state = "START"
 
-        # --- HIER SPÄTER EINFÜGEN (Baki): neuer Schläger, neuer Ball, alle Steine ---
+        # --- HIER SPÄTER EINFÜGEN (Übergabe von Person 1 & 2): ---
+        # self.paddle = Paddle()          # Person 2
+        # self.ball = Ball()              # Person 1
+        # self.brick_list = create_bricks()  # Person 2
 
     def on_draw(self):
         self.clear()
@@ -34,7 +36,12 @@ class BreakoutGame(arcade.Window):
                              arcade.color.LIGHT_GRAY, 20, anchor_x="center")
 
         elif self.game_state == "PLAYING":
-            # --- HIER SPÄTER EINFÜGEN (Baki): Schläger, Ball, Steine und Anzeige zeichnen ---
+            # HIER SPÄTER EINFÜGEN (Zeichnen der Objekte von Person 1 & 2):
+            # self.paddle.draw()       # Person 2
+            # self.ball.draw()         # Person 1
+            # self.brick_list.draw()   # Person 2
+
+            # draw_hud(self.score, self.lives)
             arcade.draw_text("Spiel läuft! (Warte auf Ball, Schläger & Steine)",
                              SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2,
                              arcade.color.CYAN, 18, anchor_x="center")
@@ -53,22 +60,23 @@ class BreakoutGame(arcade.Window):
                              SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 - 20,
                              arcade.color.WHITE, 20, anchor_x="center")
 
+
     def on_update(self, delta_time):
         if self.game_state != "PLAYING":
             return
 
-        # --- HIER SPÄTER EINFÜGEN (Logik von Eric & Lelas): ---
-        # Eric: Schläger- und Ball-Bewegung, Abprallen an Wänden und Schläger
-        # Eric: Ball unten verloren -> ein Leben weniger, Ball startet neu
-        # Lelas: Steintreffer, Punkte, Ball abprallen lassen (bounce() kommt von Eric)
+        # --- HIER SPÄTER EINFÜGEN (Logik von Person 1 & 2): ---
+        # Person 1: Ball-Bewegung & Kollisionsprüfungen (z.B. self.ball.move(...))
+        # Person 2: Schläger-Bewegung (z.B. self.paddle.update())
 
-        # --- NIEDERLAGE: keine Leben mehr ---
         if self.lives <= 0:
             self.game_state = "GAME_OVER"
 
-        # --- HIER SPÄTER EINFÜGEN (Baki): Sieg, wenn alle Steine weg sind ---
+        # if self.brick_list is not None and len(self.brick_list) == 0:
+        #     self.game_state = "WIN"
 
     def on_key_press(self, key, modifiers):
+
         if key == arcade.key.SPACE and self.game_state == "START":
             self.game_state = "PLAYING"
 
@@ -78,13 +86,14 @@ class BreakoutGame(arcade.Window):
 
         elif self.game_state == "PLAYING":
             if key in [arcade.key.LEFT, arcade.key.A]:
-                pass  # Später (Baki): Schläger fährt nach links
+                pass  # Später (Person 2): self.paddle.move_left()
             elif key in [arcade.key.RIGHT, arcade.key.D]:
-                pass  # Später (Baki): Schläger fährt nach rechts
+                pass  # Später (Person 2): self.paddle.move_right()
 
     def on_key_release(self, key, modifiers):
         if key in [arcade.key.LEFT, arcade.key.RIGHT, arcade.key.A, arcade.key.D]:
-            pass  # Später (Baki): Schläger bleibt stehen
+            pass  # Später (Person 2): self.paddle.stop()
+
 
 
 if __name__ == "__main__":
